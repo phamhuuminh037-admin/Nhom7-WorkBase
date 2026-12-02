@@ -1,0 +1,9 @@
+@startuml
+ title STATIONOP - State bao cao dien
+ [*] --> ChuaCoBaoCao
+ ChuaCoBaoCao --> ChoXacNhan : Technician gui bao cao
+ ChoXacNhan --> DaXacNhan : Admin duyet
+ ChoXacNhan --> YeuCauChupLai : Admin yeu cau chup lai
+ YeuCauChupLai --> ChoXacNhan : Mobile cap nhat bao cao
+ DaXacNhan --> [*]
+@enduml

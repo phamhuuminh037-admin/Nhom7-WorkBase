@@ -1,0 +1,91 @@
+@startuml
+ title STATIONOP - Domain Class Diagram
+ skinparam classAttributeIconSize 0
+ package "Core domain" {
+   class User {
+     +UserId : int
+     +Username : string
+     +Role : string
+     +FullName : string
+   }
+   class Station {
+     +StationId : int
+     +StationCode : string
+     +StationName : string
+     +Address : string
+   }
+   class Device {
+     +DeviceId : int
+     +DeviceName : string
+     +Status : string
+     +MaxIndex : int
+   }
+   class DeviceCategory {
+     +CategoryId : int
+     +CategoryName : string
+   }
+   class PowerReport {
+     +ReportId : int
+     +OldIndex : int
+     +NewIndex : int
+     +ReadingPeriod : string
+     +ConfirmStatus : string
+   }
+   class ReadingPeriod {
+     +PeriodId : int
+     +PeriodLabel : string
+     +StartDate : DateTime
+     +EndDate : DateTime
+     +IsActive : bool
+   }
+   class MaintenanceLog {
+     +LogId : int
+     +ActionType : string
+     +Note : string
+   }
+   class BacklogTask {
+     +TaskId : int
+     +Reason : string
+     +Status : string
+     +CompletedAt : DateTime?
+   }
+ }
+ package "Billing domain" {
+   class Carrier {
+     +CarrierId : int
+     +CarrierName : string
+   }
+   class CarrierContract {
+     +ContractId : int
+     +PricingType : string
+     +UnitPrice : decimal
+     +TaxRate : decimal
+   }
+   class CarrierContractAppendix {
+     +AppendixId : int
+     +AppendixNumber : string
+     +EffectiveDate : DateTime
+   }
+   class CarrierBillingRecord {
+     +BillingRecordId : int
+     +Usage : decimal
+     +BeforeTax : decimal
+     +Tax : decimal
+     +AfterTax : decimal
+     +Status : string
+   }
+ }
+ Station "1" -- "many" Device
+ DeviceCategory "1" -- "many" Device
+ Device "1" -- "many" PowerReport
+ Device "1" -- "many" ReadingPeriod
+ Device "1" -- "many" MaintenanceLog
+ Device "1" -- "many" BacklogTask
+ User "1" -- "many" PowerReport : creates
+ User "1" -- "many" MaintenanceLog : creates
+ Carrier "1" -- "many" CarrierContract
+ Station "1" -- "many" CarrierContract
+ Device "0..1" -- "many" CarrierContract
+ CarrierContract "1" -- "many" CarrierContractAppendix
+ CarrierContract "1" -- "many" CarrierBillingRecord
+@enduml

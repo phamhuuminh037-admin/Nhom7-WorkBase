@@ -1,0 +1,36 @@
+@startuml
+ title STATIONOP - Use Case Diagram
+ left to right direction
+ actor Technician as T
+ actor Admin as A
+ rectangle "STATIONOP" {
+   usecase "Dang nhap" as login
+   usecase "Xem tram va thiet bi" as view
+   usecase "Ghi bao cao dien" as power
+   usecase "Chup anh cong to" as photo
+   usecase "Bao cao bao tri / su co" as maint
+   usecase "Xem lich su van hanh" as history
+   usecase "Cap nhat ho so" as profile
+   usecase "Quan ly tram, thiet bi" as manage
+   usecase "Quan ly nha mang, hop dong" as contract
+   usecase "Quan ly ky ghi" as period
+   usecase "Tinh tien dien / billing" as billing
+   usecase "Duyet bao cao dien" as review
+   usecase "Quan ly nguoi dung" as users
+ }
+ T --> login
+ T --> view
+ T --> power
+ T --> maint
+ T --> history
+ T --> profile
+ power .> photo : <<include>>
+ A --> login
+ A --> view
+ A --> manage
+ A --> contract
+ A --> period
+ A --> billing
+ A --> review
+ A --> users
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+ title STATIONOP - Kien truc trien khai
+ left to right direction
+ skinparam componentStyle rectangle
+ actor "Thành viên" as tech
+ node "Dien thoai / Trinh duyet" as phone {
+   component "Flutter Mobile Web" as mobile
+ }
+ node "May chu admin-pc\nTailscale Tailnet" as server {
+   component "ASP.NET Core 8\n/api/ + HTTPS :7290" as api
+   database "SQL Server\nStationOpDB" as db
+   folder "wwwroot/uploads" as uploads
+ }
+ tech --> mobile
+ mobile --> api : HTTPS/REST + JWT
+ api --> db : EF Core
+ api --> uploads : upload anh
+ note right of server
+   Hostname:
+   admin-pc.soay-kitchen.ts.net
+
+   Mobile Web: /
+   Backend API: /api/
+ end note
+@enduml

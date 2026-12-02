@@ -1,0 +1,20 @@
+@startuml
+ title STATIONOP - Activity bao tri va backlog
+ start
+ :Technician chon tram;
+ :Chon thiet bi;
+ if (Ket qua xu ly?) then (Phat hien loi)
+   :Nhap ly do chua the sua;
+   :Chup anh hien trang;
+   :Gui POST /api/MaintenanceLogs;
+   :Tao BacklogTask;
+   :Trang thai Cho xu ly;
+ else (Da khac phuc)
+   :Nhap ghi chu neu co;
+   :Chup anh sau khac phuc;
+   :Gui POST /api/MaintenanceLogs;
+   :Dong backlog dang cho;
+ endif
+ :Cap nhat trang thai thiet bi;
+ stop
+@enduml

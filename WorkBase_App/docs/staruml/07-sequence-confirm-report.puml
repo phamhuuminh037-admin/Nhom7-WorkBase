@@ -1,0 +1,27 @@
+@startuml
+ title STATIONOP - Sequence xac nhan bao cao dien
+ actor Technician as T
+ participant "Flutter Mobile Web" as M
+ participant "ASP.NET Core API" as B
+ database "SQL Server" as D
+ participant "Web Admin" as W
+ actor Admin as A
+ T -> M : Nhap chi so va chup anh
+ M -> B : POST /api/PowerReports
+ B -> B : Kiem tra JWT va business rules
+ B -> D : Insert PowerReport
+ D --> B : Saved
+ B --> M : Cho xac nhan
+ A -> W : Mo hang doi bao cao
+ W -> B : GET /api/PowerReports/review-queue
+ B -> D : Select pending reports
+ D --> B : Danh sach bao cao
+ B --> W : Hien thi anh, chi so, ky ghi
+ A -> W : Duyet hoac yeu cau chup lai
+ W -> B : PUT /api/PowerReports/{id}/confirm
+ B -> D : Update ConfirmStatus
+ D --> B : Updated
+ B --> W : Da xac nhan / Yeu cau chup lai
+ M -> B : GET check-period
+ B --> M : Trang thai bao cao
+@enduml

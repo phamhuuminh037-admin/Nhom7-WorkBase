@@ -1,0 +1,135 @@
+@startuml
+ title STATIONOP - Entity Relationship Diagram
+ hide methods
+ hide stereotypes
+ skinparam linetype ortho
+ entity USERS {
+   * UserID : int <<PK>>
+   --
+   Username : nvarchar <<UK>>
+   PasswordHash : nvarchar
+   FullName : nvarchar
+   Role : nvarchar
+   AvatarPath : nvarchar?
+   Gender : nvarchar?
+   DateOfBirth : date?
+   PhoneNumber : nvarchar?
+ }
+ entity STATIONS {
+   * StationID : int <<PK>>
+   --
+   StationCode : nvarchar <<UK>>
+   StationName : nvarchar
+   Address : nvarchar
+   WardCode : nvarchar?
+   WardName : nvarchar?
+   GPS_Coordinates : nvarchar?
+ }
+ entity DEVICE_CATEGORIES {
+   * CategoryID : int <<PK>>
+   --
+   CategoryName : nvarchar <<UK>>
+ }
+ entity DEVICES {
+   * DeviceID : int <<PK>>
+   --
+   StationID : int <<FK>>
+   CategoryID : int <<FK>>
+   DeviceName : nvarchar
+   SerialNumber : nvarchar?
+   Status : nvarchar
+   MaxIndex : int
+ }
+ entity POWER_REPORTS {
+   * ReportID : int <<PK>>
+   --
+   StationID : int <<FK>>
+   DeviceID : int <<FK>>
+   CreatedBy : int <<FK>>
+   OldIndex : int
+   NewIndex : int
+   ReadingPeriod : nvarchar
+   ConfirmStatus : nvarchar
+   ImagePathMeter : nvarchar
+   ReportDate : datetime?
+ }
+ entity READING_PERIODS {
+   * PeriodID : int <<PK>>
+   --
+   DeviceID : int <<FK>>
+   PeriodLabel : nvarchar
+   StartDate : date
+   EndDate : date
+   IsActive : bit
+ }
+ entity MAINTENANCE_LOGS {
+   * LogID : int <<PK>>
+   --
+   DeviceID : int <<FK>>
+   CreatedBy : int <<FK>>
+   ActionType : nvarchar
+   ImagePathBefore : nvarchar?
+   ImagePathAfter : nvarchar?
+   Note : nvarchar?
+ }
+ entity BACKLOG_TASKS {
+   * TaskID : int <<PK>>
+   --
+   DeviceID : int <<FK>>
+   Reason : nvarchar
+   Status : nvarchar
+   CreatedAt : datetime
+   CompletedAt : datetime?
+ }
+ entity CARRIERS {
+   * CarrierID : int <<PK>>
+   --
+   CarrierName : nvarchar <<UK>>
+ }
+ entity CARRIER_CONTRACTS {
+   * ContractID : int <<PK>>
+   --
+   CarrierID : int <<FK>>
+   StationID : int <<FK>>
+   DeviceID : int? <<FK>>
+   ContractNumber : nvarchar
+   PricingType : nvarchar
+   UnitPrice : decimal?
+   TaxRate : decimal
+ }
+ entity CARRIER_CONTRACT_APPENDICES {
+   * AppendixID : int <<PK>>
+   --
+   ContractID : int <<FK>>
+   AppendixNumber : nvarchar
+   EffectiveDate : date
+   Note : nvarchar?
+ }
+ entity CARRIER_BILLING_RECORDS {
+   * BillingRecordID : int <<PK>>
+   --
+   ContractID : int <<FK>>
+   PeriodLabel : nvarchar
+   OldIndex : int
+   NewIndex : int
+   Usage : decimal
+   BeforeTax : decimal
+   Tax : decimal
+   AfterTax : decimal
+   Status : nvarchar
+ }
+ STATIONS ||--o{ DEVICES
+ DEVICE_CATEGORIES ||--o{ DEVICES
+ STATIONS ||--o{ POWER_REPORTS
+ DEVICES ||--o{ POWER_REPORTS
+ USERS ||--o{ POWER_REPORTS
+ DEVICES ||--o{ READING_PERIODS
+ DEVICES ||--o{ MAINTENANCE_LOGS
+ USERS ||--o{ MAINTENANCE_LOGS
+ DEVICES ||--o{ BACKLOG_TASKS
+ CARRIERS ||--o{ CARRIER_CONTRACTS
+ STATIONS ||--o{ CARRIER_CONTRACTS
+ DEVICES o|--o{ CARRIER_CONTRACTS
+ CARRIER_CONTRACTS ||--o{ CARRIER_CONTRACT_APPENDICES
+ CARRIER_CONTRACTS ||--o{ CARRIER_BILLING_RECORDS
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+ title STATIONOP - Activity ghi bao cao dien
+ start
+ :Technician dang nhap;
+ :Chon tram;
+ :Tai danh sach dong ho;
+ if (Co dong ho?) then (Khong)
+   :Thong bao tram chua co dong ho;
+   stop
+ else (Co)
+   if (Chi co mot dong ho?) then (Co)
+     :Tu dong chon dong ho;
+   else (Khong)
+     :Technician chon dong ho;
+   endif
+ endif
+ :Tai ky ghi active va chi so cu;
+ if (Bao cao da duoc xac nhan?) then (Co)
+   :Hien thi va khoa bieu mau;
+   stop
+ else (Khong)
+   :Nhap chi so moi;
+   :Chup anh cong to;
+   if (NewIndex >= OldIndex va co anh?) then (Hop le)
+     :Gui POST /api/PowerReports;
+     :Backend kiem tra va luu PowerReport;
+     :Trang thai Cho xac nhan;
+     stop
+   else (Khong hop le)
+     :Hien thi loi;
+     :Nhap lai;
+     back :Nhap chi so moi;
+   endif
+ endif
+@enduml

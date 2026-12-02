@@ -1,0 +1,41 @@
+# Build outputs and dependency caches
+**/bin/
+**/obj/
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/node_modules/
+**/.idea/
+**/.vs/
+
+# Local IDE and machine configuration
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+**/local.properties
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# Secrets and local certificates
+*.pfx
+*.p12
+*.key
+*.pem
+*.crt
+.env
+.env.*
+secrets.json
+
+# Runtime data and generated web deployment
+**/App_Data/
+**/wwwroot/uploads/
+WorkBase_App/StationOp.API/StationOp.API/wwwroot/
+
+# Archives and temporary editor files
+*.zip
+*.7z
+*.rar
+*.log
+*.tmp
+~$*
